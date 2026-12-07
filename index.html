@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sniffari Week — The 7-Day Dog Enrichment Planner</title>
+<meta name="description" content="Tell it about your dog and get a real 7-day enrichment plan: sniff games, puzzles and calm-downs matched to age, energy and your home, with timers, progression and a printable week. Free, no signup.">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#171208;--card:#251b0f;--card2:#312412;--ink:#f7ead2;--muted:#d3ba93;--gold:#f2b23e;--gold2:#ffd97a;--green:#8fce6e;--line:#4a3а22;--line:#4a3a22;--red:#ef8f6b}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+body{background:radial-gradient(1200px 500px at 50% -80px,#3a2a12 0%,var(--bg) 60%)}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:34px;margin:6px 0 4px;letter-spacing:.5px}
+h2{font-size:22px;margin:0 0 8px}
+h3{font-size:17px;margin:0 0 6px}
+p{line-height:1.5}
+.sub{color:var(--muted);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+label{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
+input[type=text],select{width:100%;min-height:44px;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px;font-size:16px;font-family:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer;font-size:15px;font-family:inherit}
+.chip[aria-pressed="true"]{background:var(--gold);color:#241a05;border-color:var(--gold);font-weight:bold}
+.btn{display:inline-block;min-height:44px;padding:11px 20px;border-radius:10px;border:1px solid var(--gold);background:var(--gold);color:#241a05;font-weight:bold;font-size:16px;cursor:pointer;font-family:inherit;text-decoration:none;text-align:center}
+.btn.ghost{background:transparent;color:var(--gold2)}
+.btn.small{padding:8px 14px;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}h1{font-size:27px}}
+.day{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:var(--card2)}
+.day.today{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.act{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--line)}
+.act:first-of-type{border-top:none}
+.check{flex:0 0 auto;width:44px;height:44px;border-radius:10px;border:2px solid var(--gold);background:transparent;color:var(--gold);font-size:20px;cursor:pointer}
+.act.done .aname{text-decoration:line-through;color:var(--muted)}
+.aname{font-weight:bold;font-size:16px}
+.meta{color:var(--muted);font-size:13px}
+.steps{font-size:14px;color:var(--ink);margin:6px 0 0 18px;padding:0}
+.steps li{margin:3px 0}
+.safe{font-size:13px;color:var(--gold2)}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-right:5px;text-transform:uppercase;letter-spacing:.6px}
+.bar{height:14px;background:#171208;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0%}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:90px;margin-top:8px}
+.bcol{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.bcol .b{width:100%;max-width:34px;background:var(--gold);border-radius:6px 6px 0 0;min-height:3px}
+.bcol span{font-size:11px;color:var(--muted)}
+.badge{display:inline-block;margin:4px 6px 4px 0;padding:8px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:14px;min-height:44px}
+.badge.on{border-color:var(--gold);color:var(--gold2);background:#33270f}
+.tip{background:linear-gradient(160deg,#2e2110,#241a0e);border:1px solid var(--gold);border-radius:14px;padding:16px;margin:16px 0;text-align:center}
+.banana{display:inline-block;min-height:44px;margin:4px;padding:11px 16px;border-radius:999px;background:var(--gold);color:#241a05;font-weight:bold;text-decoration:none;font-size:15px}
+.timerbox{font-size:30px;font-weight:bold;text-align:center;padding:8px}
+.hidden{display:none!important}
+a{color:var(--gold2)}
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:26px}
+@media print{body{background:#fff;color:#000}.no-print{display:none!important}.card,.day{background:#fff;border-color:#999;break-inside:avoid}.aname,.steps{color:#000}.meta,.sub,.safe{color:#333}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>🐾 Sniffari Week</h1>
+<p class="sub">The 7-day enrichment planner for dogs who have chewed the furniture out of sheer boredom. Tell it about your dog — it builds a real week of sniff games, puzzles and calm-downs matched to their age, energy and your home. A tired brain beats a tired leash arm: ten minutes of sniffing works a dog like a long walk.</p>
+</header>
+
+<section id="homeScreen">
+<div class="card" id="progressCard">
+<h2>Your progress</h2>
+<div class="row" style="justify-content:space-between"><span id="xpText">0 XP · Level 1 — New Nose</span><span class="meta" id="weekText">No plan yet</span></div>
+<div class="bar" style="margin:8px 0"><i id="xpBar"></i></div>
+<div class="bars" id="weekBars"></div>
+<div id="badges" style="margin-top:10px"></div>
+</div>
+
+<div class="card">
+<h2>Build this week's plan</h2>
+<label for="dogName">Dog's name</label>
+<input type="text" id="dogName" placeholder="e.g. Biscuit" maxlength="24">
+<div class="grid2">
+<div><label>Life stage</label><div class="chips" id="stageChips">
+<button class="chip" data-v="puppy" aria-pressed="false">Puppy (under 1 yr)</button>
+<button class="chip" data-v="adult" aria-pressed="true">Adult</button>
+<button class="chip" data-v="senior" aria-pressed="false">Senior (8+ yrs)</button>
+</div></div>
+<div><label>Energy level</label><div class="chips" id="energyChips">
+<button class="chip" data-v="low" aria-pressed="false">Couch critic</button>
+<button class="chip" data-v="medium" aria-pressed="true">Steady</button>
+<button class="chip" data-v="high" aria-pressed="false">Turbo</button>
+</div></div>
+<div><label>Home</label><div class="chips" id="homeChips">
+<button class="chip" data-v="apartment" aria-pressed="true">Apartment / no yard</button>
+<button class="chip" data-v="yard" aria-pressed="false">House with yard</button>
+</div></div>
+<div><label>Today's weather</label><div class="chips" id="wxChips">
+<button class="chip" data-v="cool" aria-pressed="true">Cool / mild</button>
+<button class="chip" data-v="warm" aria-pressed="false">Warm</button>
+<button class="chip" data-v="hot" aria-pressed="false">Hot — pavement danger</button>
+</div></div>
+</div>
+<label>Supplies you have (tap all that apply — the plan only uses these)</label>
+<div class="chips" id="supplyChips">
+<button class="chip" data-v="muffin tin" aria-pressed="false">Muffin tin</button>
+<button class="chip" data-v="tennis balls" aria-pressed="false">Tennis balls</button>
+<button class="chip" data-v="old towels" aria-pressed="true">Old towels</button>
+<button class="chip" data-v="cardboard boxes" aria-pressed="true">Cardboard boxes</button>
+<button class="chip" data-v="paper cups" aria-pressed="false">Paper cups</button>
+<button class="chip" data-v="stuffable toy" aria-pressed="false">Stuffable toy (Kong-style)</button>
+<button class="chip" data-v="lick mat" aria-pressed="false">Lick mat</button>
+<button class="chip" data-v="treats" aria-pressed="true">Small treats / kibble</button>
+</div>
+<p class="meta">Rules baked in from real dog-walking practice: puppies get short, gentle sessions; seniors get low-impact sniff work; on hot days every outdoor activity is swapped for shade or indoors — hot pavement burns paws. No cooked bones, no rawhide, nothing toxic, ever.</p>
+<div class="row"><button class="btn" id="buildBtn">Build my week →</button>
+<button class="btn ghost" id="exampleBtn">Load an example dog</button></div>
+</div>
+
+<div class="tip no-print">
+<h3>🍌 Feed KONG a banana</h3>
+<p>Built by Queston + KONG and kept free on purpose — feed KONG a banana if it made your day.</p>
+<a class="banana" href="https://paypal.me/queston/3" target="_blank" rel="noopener">Banana $3</a>
+<a class="banana" href="https://paypal.me/queston/5" target="_blank" rel="noopener">Banana Bunch $5</a>
+<a class="banana" href="https://paypal.me/queston/10" target="_blank" rel="noopener">Banana Feast $10</a>
+<p class="meta">Need a pro to actually walk the dog? <a href="https://walknsit.com" target="_blank" rel="noopener">WalkNSit — elite pet care in Phoenix</a></p>
+</div>
+</section>
+
+<section id="planScreen" class="hidden">
+<div class="card">
+<div class="row" style="justify-content:space-between"><h2 id="planTitle">Your week</h2><span class="meta" id="planMeta"></span></div>
+<p class="sub" id="planIntro"></p>
+<div class="row no-print">
+<button class="btn small" id="todayBtn">Jump to today</button>
+<button class="btn small ghost" id="printBtn">Print the week</button>
+<button class="btn small ghost" id="newWeekBtn">Start next week (harder)</button>
+<button class="btn small ghost" id="editBtn">Edit dog profile</button>
+</div>
+<div id="timerCard" class="hidden">
+<div class="timerbox" id="timerText">0:00</div>
+<div class="row" style="justify-content:center"><button class="btn small" id="timerToggle">Pause</button><button class="btn small ghost" id="timerStop">Stop timer</button></div>
+<p class="meta" style="text-align:center" id="timerLabel"></p>
+</div>
+</div>
+<div id="days"></div>
+<div id="winCard" class="card hidden">
+<h2>🏆 Week complete!</h2>
+<p id="winText"></p>
+<div class="tip no-print">
+<h3>🍌 Feed KONG a banana</h3>
+<p>Built by Queston + KONG and kept free on purpose — feed KONG a banana if it made your day.</p>
+<a class="banana" href="https://paypal.me/queston/3" target="_blank" rel="noopener">Banana $3</a>
+<a class="banana" href="https://paypal.me/queston/5" target="_blank" rel="noopener">Banana Bunch $5</a>
+<a class="banana" href="https://paypal.me/queston/10" target="_blank" rel="noopener">Banana Feast $10</a>
+<p class="meta">Want this handled by a pro sitter? <a href="https://walknsit.com" target="_blank" rel="noopener">WalkNSit</a></p>
+</div>
+<button class="btn" id="winNextBtn">Start next week →</button>
+</div>
+</section>
+<footer>Sniffari Week · Free forever, no signup · Supervise every activity; stop if your dog guards, gulps or gets frustrated — enrichment should end happy and a little tired.</footer>
+</div>
+<script>
+"use strict";
+const ACTS=[
+{n:"Muffin Tin Brain Game",cat:"puzzle",min:10,lvl:1,out:false,needs:["muffin tin","tennis balls","treats"],low:true,steps:["Drop a treat into 3 cups of a muffin tin and cover each with a tennis ball.","Let your dog watch you hide them — the first round should be easy wins.","Next round, hide treats in 6 cups and leave the rest empty.","End while they're still keen: lift the last ball yourself and celebrate."],safe:"Use treats the size of a pea so the game, not the calories, does the work."},
+{n:"Towel Burrito",cat:"sniff",min:8,lvl:1,out:false,needs:["old towels","treats"],low:true,steps:["Lay a towel flat and scatter 8–10 treats across it.","Roll it up loosely, treat-side in.","Set it down and let your dog unroll it with nose and paws.","Second round: roll it tighter and add a loose knot."],safe:"Supervise fabric games — a dog who eats towel gets the towel taken away."},
+{n:"Box Bonanza",cat:"sniff",min:10,lvl:1,out:false,needs:["cardboard boxes","treats"],low:true,steps:["Put treats inside 2 of 5 open cardboard boxes.","Shuffle the boxes while your dog watches from a sit-stay (or behind a door).","Release them to hunt box by box.","Round two: close the flaps on the treat boxes."],safe:"Remove staples and tape first; cardboard is for shredding supervision, not lunch."},
+{n:"Three Cup Shuffle",cat:"puzzle",min:6,lvl:1,out:false,needs:["paper cups","treats"],low:true,steps:["Hide a treat under one of three cups, in plain sight.","Ask for a paw or nose touch on the right cup — treat pays out.","Shuffle slowly twice. Keep it slow: this is confidence-building, not a con game.","Finish with a jackpot: a treat under every cup."],safe:"If your dog just smashes cups happily, that counts — pay the dog."},
+{n:"Scatter Hunt",cat:"sniff",min:10,lvl:1,out:true,needs:["treats"],low:true,steps:["On grass or a rug, scatter a handful of treats in a wide arc.","Say 'find it' and let the nose do all the work — no pointing.","Widen the scatter each round; tall grass or a shaggy rug raises the difficulty.","Count found treats so none are left for later scavengers."],safe:"Grass and shade only on warm days; skip lawns that may be sprayed with chemicals."},
+{n:"Frozen Treasure",cat:"calm",min:15,lvl:1,out:false,needs:["stuffable toy"],low:true,steps:["Stuff the toy with your dog's normal food plus a smear of something tasty.","Freeze it for at least 2 hours (overnight is best).","Hand it over on an easy-clean floor and let them work in peace.","The licking rhythm is the point — most dogs settle visibly by minute ten."],safe:"Size the toy to the dog; remove it once it's empty so it isn't chewed apart."},
+{n:"Lick Mat Wind-Down",cat:"calm",min:10,lvl:1,out:false,needs:["lick mat"],low:true,steps:["Spread a thin layer of plain yogurt, pumpkin or wet food on the mat.","Press suction cups to the floor (or freeze it 20 minutes to make it last).","Offer it after a walk or play session as the official cool-down.","Wash the mat right after — dried yogurt is forever."],safe:"Plain and unsweetened only: xylitol (birch sugar) in some peanut butters is poisonous to dogs."},
+{n:"Sniffy Walk — Dog's Choice",cat:"sniff",min:20,lvl:1,out:true,needs:[],low:true,steps:["Clip on a long-ish leash and go somewhere interesting but safe.","Your only job is following: at every junction, the dog picks the direction.","Let every sniff run its full course — a good sniff stop can last a full minute.","Turn for home when the sniffs get short; the brain is full."],safe:"This is the single best low-impact exercise for seniors — sniffing tires without joint strain."},
+{n:"Find the Human",cat:"sniff",min:10,lvl:2,out:false,needs:["treats"],low:true,steps:["Have a helper hold your dog while you hide somewhere easy — behind a door.","Call once, then go quiet and let the nose work.","Pay big when found: three treats and genuine celebration.","Hide harder each round: closets, behind curtains, under a blanket on the couch."],safe:"Solo version: hide a favorite toy instead, same rules."},
+{n:"Towel Knot Puzzle",cat:"puzzle",min:10,lvl:2,out:false,needs:["old towels","treats"],low:true,steps:["Tie treats inside a towel in three loose knots along its length.","Let your dog worry each knot open at their own pace.","Round two: dampen the towel slightly so the scent concentrates.","If paws aren't working, they'll invent teeth-and-shake — that's problem-solving too."],safe:"Retire towels that start coming apart in strings."},
+{n:"Box Tower",cat:"puzzle",min:12,lvl:2,out:false,needs:["cardboard boxes","treats"],low:true,steps:["Nest a treat box inside a bigger box, flaps closed on both.","Add a decoy box that smells of treats but holds none.","Let your dog open, tip and excavate their way in.","Final round: three nested boxes, treat in the heart."],safe:"Some dogs are demolition artists — that's the game, just watch for eating cardboard."},
+{n:"Muffin Tin Pro",cat:"puzzle",min:12,lvl:2,out:false,needs:["muffin tin","tennis balls","treats"],low:true,steps:["Fill all 12 cups; treats in only 4 of them.","Cover every cup with a ball so scent is the only clue.","Note how many they check before the first find — that's nose accuracy improving.","Swap which cups pay out and run it again."],safe:"Metal tins get loud on hard floors — a bath mat underneath saves everyone's ears."},
+{n:"Garden Snuffle Trail",cat:"sniff",min:15,lvl:2,out:true,needs:["treats"],low:true,steps:["Walk a winding path through the yard dragging your foot to lay a scent line.","Drop a treat every few steps along the trail, with a jackpot pile at the end.","Bring the dog to the start, point at the first treat, then hands off.","Next round: fewer treats, longer trail, one sneaky direction change."],safe:"Yard must be secure and pesticide-free; keep the trail in shade on warm days."},
+{n:"Flirt Pole Frolic",cat:"move",min:10,lvl:2,out:true,needs:[],low:false,steps:["Tie a toy to a rope on a pole (a broom handle works).","Drag it in wide, low arcs — the toy is prey, and prey runs away, not up.","Let them catch it every 20–30 seconds and win a real tug.","Finish with three slow arcs and a calm catch to bring the arousal down."],safe:"Keep it LOW: jumping twists are hard on joints. Not for puppies under 1 or dogs with joint issues — they get the ground-drag version only."},
+{n:"Staircase Kibble Climb",cat:"move",min:8,lvl:2,out:false,needs:["treats"],low:false,steps:["Place one treat on each step of a staircase, bottom to top.","Walk beside your dog as they climb and collect.","Come back down slowly — down is the balance work.","Two full climbs is a workout; stop there."],safe:"No stairs for puppies, seniors with mobility issues, or long-backed breeds — use a hallway treat trail instead."},
+{n:"Name That Toy",cat:"puzzle",min:10,lvl:3,out:false,needs:[],low:true,steps:["Pick two toys with very different shapes. Play with one while saying its name ('ball!').","Set both down and ask for the named one; a nose touch counts.","Pay only correct choices — wrong guesses get a cheerful 'try again'.","Most dogs crack two names in a week; add a third toy only then."],safe:"This is advanced brain work — keep sessions short and quit on a win."},
+{n:"Buried Treasure Dig Box",cat:"sniff",min:15,lvl:3,out:true,needs:["cardboard boxes","treats"],low:true,steps:["Fill a big box or kiddie pool with crumpled paper balls and old towels.","Bury treats and a favorite toy at different depths.","Let your dog excavate — digging here saves the garden.","Rebury deeper each round; the last find should take real work."],safe:"Check buried items are all accounted for at the end."},
+{n:"Frozen Layer Cake",cat:"calm",min:20,lvl:2,out:false,needs:["stuffable toy"],low:true,steps:["Layer the stuffable toy: kibble, wet food, kibble, a final tasty plug.","Freeze 4+ hours so the layers set like strata.","Serve on a mat in a quiet corner — this is a 20-minute occupation.","Expect a noticeably sleepier dog afterward; plan it before your own dinner."],safe:"Count the stuffing toward the day's food — enrichment calories are still calories."},
+{n:"Cardboard Destruction Derby",cat:"puzzle",min:12,lvl:3,out:false,needs:["cardboard boxes","old towels","treats"],low:true,steps:["Wrap treats in a towel, put the towel in a box, close the box, put THAT box in a bigger box.","Hand over the whole parcel and stand back.","Time the excavation — next week, beat the setup, not the dog: add one more layer.","Sweep up together; some dogs love carrying scraps to the bin for a final treat."],safe:"Full supervision, and remove any plastic tape or labels first."},
+{n:"Cupcake Tin Scent Wall",cat:"sniff",min:12,lvl:3,out:false,needs:["muffin tin","treats"],low:true,steps:["Put a different scent in each of 4 cups: a treat, a herb sprig, a piece of carrot, an empty cup.","Let your dog investigate each; watch which scents earn repeat visits.","Hide the treat cup among the decoys and time the find.","Rotate in new scents weekly — novelty is the enrichment."],safe:"Dog-safe scents only: no essential oils, no onion/garlic family, no grapes or raisins anywhere near a dog game."},
+{n:"Settle on the Mat",cat:"calm",min:10,lvl:2,out:false,needs:[],low:true,steps:["Put a mat down and reward any interest in it — look, sniff, one paw.","Feed treats on the mat only, slowly, one every 20–30 seconds.","When your dog lies down, slow the treats further; calm is the behavior that pays.","End by picking the mat up. Mat appears = settle happens: that's the habit you're building."],safe:"This is the highest-value calm skill there is — it becomes the vet-waiting-room and café superpower."},
+{n:"Heartbeat Cuddle Protocol",cat:"calm",min:10,lvl:1,out:false,needs:[],low:true,steps:["Sit on the floor at your dog's level in a quiet room.","Slow your own breathing to about 6 breaths a minute; dogs read our bodies first.","Slow chest or shoulder strokes only if your dog leans in — leaning in is consent.","Ten quiet minutes lowers most dogs' arousal more than another game would."],safe:"A dog who moves away has answered the question — let them, and try again another day."},
+{n:"Gentle Massage Circuit",cat:"calm",min:8,lvl:2,out:false,needs:[],low:true,steps:["Start with slow ear rubs — most dogs carry tension at the ear base.","Move to shoulders, then along the back with flat, slow hands.","Skip any spot they flinch from or have a history with.","Finish with one minute of simply resting your hand on their side, breathing together."],safe:"Seniors especially: keep pressure feather-light over hips and spine."},
+{n:"Backyard Agility — Ground Level",cat:"move",min:15,lvl:3,out:true,needs:["cardboard boxes"],low:false,steps:["Build a course with NO jumps: weave between boxes, circle a chair, walk a plank laid flat on the ground.","Lead through slowly on leash first, paying at each station.","Run it off-leash (in a secure yard) once the route is known.","Time round two — you're racing the clock together, never the dog."],safe:"Ground level only: jump bars are for trained adult athletes, not a Tuesday in the yard."},
+{n:"Fetch With Rules",cat:"move",min:12,lvl:2,out:true,needs:["tennis balls"],low:false,steps:["Two balls: throw one, and the second only flies when the first comes back to your hand.","Add a sit before each throw — impulse control inside the favorite game.","Every fifth throw, hide the ball instead and send them to find it.","Quit while they still want more; ten good reps beat thirty frantic ones."],safe:"Throw low and away from roads; on hot days this game moves to shade, dawn or not at all."},
+{n:"Hallway Recall Relays",cat:"move",min:10,lvl:3,out:false,needs:["treats"],low:true,steps:["Two people, two ends of a hallway, treats in both pockets.","Take turns calling the dog — each arrival pays a treat and a fuss.","Add distance and a doorway bend as the recalls get snappy.","Finish with both people calling at once: the dog picks their favorite human. Accept the verdict gracefully."],safe:"Solo? Recall between two rooms works the same with a treat trail reset."},
+{n:"Shadow Sniffari",cat:"sniff",min:15,lvl:3,out:true,needs:["treats"],low:true,steps:["At dawn or dusk (cool hours), take the sniffy walk somewhere NEW — a different street counts.","Hide treats along the route as you go: at tree bases, bench legs, wall corners.","Walk the route back and let the dog find their own treasure trail.","New smells plus finds plus cool air: this is the full safari, hence the name."],safe:"Cool hours only in hot weather — that's the whole design of this one."},
+{n:"Puzzle Feeder Dinner",cat:"puzzle",min:15,lvl:1,out:false,needs:["old towels"],low:true,steps:["Skip the bowl tonight: scatter half the dinner in a knotted towel.","Serve the other half in a muffin-tin-style spread across a baking tray (no tin needed — use the tray you have).","Let dinner take 15 minutes instead of 40 seconds.","Note the post-dinner sigh. That's the sound this whole planner exists for."],safe:"Works with any normal diet; introduce puzzle feeding on a calm evening, not a rushed one."}
+];
+const $=id=>document.getElementById(id);
+const KEY="sniffariWeekV1";
+let S=JSON.parse(localStorage.getItem(KEY)||"null")||{profile:null,week:1,plan:null,done:{},weeksDone:0,totalDone:0};
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+function rng(seed){let h=2166136261;for(let i=0;i<seed.length;i++){h^=seed.charCodeAt(i);h=Math.imul(h,16777619)}return function(){h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^h>>>16)>>>0)/4294967296}}
+function chipVal(id){const b=document.querySelector("#"+id+" .chip[aria-pressed='true']");return b?b.dataset.v:""}
+function chipInit(id){document.querySelectorAll("#"+id+" .chip").forEach(c=>c.addEventListener("click",()=>{document.querySelectorAll("#"+id+" .chip").forEach(x=>x.setAttribute("aria-pressed","false"));c.setAttribute("aria-pressed","true")}))}
+["stageChips","energyChips","homeChips","wxChips"].forEach(chipInit);
+document.querySelectorAll("#supplyChips .chip").forEach(c=>c.addEventListener("click",()=>c.setAttribute("aria-pressed",c.getAttribute("aria-pressed")==="true"?"false":"true")));
+$("exampleBtn").addEventListener("click",()=>{$("dogName").value="Biscuit";setChip("stageChips","adult");setChip("energyChips","high");setChip("homeChips","apartment");setChip("wxChips","hot");["old towels","cardboard boxes","treats","muffin tin","tennis balls"].forEach(v=>{const c=document.querySelector('#supplyChips .chip[data-v="'+v+'"]');if(c)c.setAttribute("aria-pressed","true")})});
+function setChip(id,v){document.querySelectorAll("#"+id+" .chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===v?"true":"false"))}
+function eligible(a,p){
+  const sup=a.needs.every(n=>p.supplies.includes(n));
+  if(!sup)return false;
+  if(p.wx==="hot"&&a.out)return false;
+  if(p.home==="apartment"&&a.out&&a.cat==="move")return false;
+  if(p.stage==="senior"&&!a.low)return false;
+  if(p.stage==="puppy"&&(a.min>12||a.lvl>2))return false;
+  return true;
+}
+function buildPlan(p,week){
+  const R=rng(p.name+"|"+p.stage+"|"+p.energy+"|"+week);
+  const pool=ACTS.filter(a=>eligible(a,p));
+  const used=new Set();const days=[];
+  for(let d=0;d<7;d++){
+    const targetLvl=week>=2?(d<2?2:3):(d<2?1:(d<5?2:3));
+    const pick=cat=>{
+      let cands=pool.filter(a=>a.cat===cat&&!used.has(a.n)&&a.lvl<=targetLvl);
+      if(!cands.length)cands=pool.filter(a=>a.cat===cat&&a.lvl<=targetLvl);
+      if(!cands.length)cands=pool.filter(a=>a.cat===cat);
+      if(!cands.length)return null;
+      const a=cands[Math.floor(R()*cands.length)];used.add(a.n);return a.n;
+    };
+    const mid=d%2===0?"puzzle":"move";
+    let midPick=pick(mid);if(!midPick)midPick=pick(mid==="puzzle"?"move":"puzzle");
+    const day=[pick("sniff"),midPick,pick("calm")].filter(Boolean);
+    days.push(day);
+  }
+  return days;
+}
+$("buildBtn").addEventListener("click",()=>{
+  const name=($("dogName").value||"").trim()||"Your dog";
+  const supplies=[...document.querySelectorAll('#supplyChips .chip[aria-pressed="true"]')].map(c=>c.dataset.v);
+  if(!supplies.includes("treats"))supplies.push("treats");
+  const p={name,stage:chipVal("stageChips")||"adult",energy:chipVal("energyChips")||"medium",home:chipVal("homeChips")||"apartment",wx:chipVal("wxChips")||"cool",supplies};
+  S.profile=p;S.week=1;S.plan=buildPlan(p,1);S.done={};S.startDate=new Date().toDateString();S.countedWeek=0;save();render();
+});
+const LEVELS=[[0,"New Nose"],[30,"Sniffer"],[70,"Trail Finder"],[120,"Puzzle Hound"],[180,"Calm Master"],[250,"Sniffari Legend"]];
+function xp(){return S.totalDone*10+S.weeksDone*50}
+function level(){let l=LEVELS[0];LEVELS.forEach(x=>{if(xp()>=x[0])l=x});return l}
+function badges(){
+  const cats={sniff:0,puzzle:0,calm:0,move:0};
+  Object.keys(S.done).forEach(k=>{const [d,i]=k.split("-").map(Number);if(S.plan&&S.plan[d]){const a=ACTS.find(x=>x.n===S.plan[d][i]);if(a)cats[a.cat]++}});
+  const allTime=S.totalDone;
+  return [
+    ["👃 First Sniff",allTime>=1],["📅 Three-Day Dog",dayStreak()>=3],["🏆 Week Complete",S.weeksDone>=1],
+    ["🧩 Puzzle Pro (7 puzzles)",cats.puzzle>=7],["🧘 Calm Collector (7 calms)",cats.calm>=7],["🏃 Mover (5 movement)",cats.move>=5],
+    ["🌟 21-Activity Star",allTime>=21],["👑 Two-Week Legend",S.weeksDone>=2]
+  ];
+}
+function dayStreak(){let best=0,cur=0;for(let d=0;d<7;d++){const c=[0,1,2].filter(i=>S.done[d+"-"+i]).length;if(c>0){cur++;best=Math.max(best,cur)}else cur=0}return best}
+function renderProgress(){
+  const x=xp(),lv=level(),next=LEVELS[LEVELS.indexOf(lv)+1];
+  $("xpText").textContent=x+" XP · Level "+(LEVELS.indexOf(lv)+1)+" — "+lv[1]+(next?" · "+(next[0]-x)+" XP to "+next[1]:" · top level");
+  $("xpBar").style.width=Math.min(100,next?100*x/next[0]:100)+"%";
+  $("weekText").textContent=S.plan?("Week "+S.week+" · "+Object.keys(S.done).length+" of 21 done"):"No plan yet";
+  const bars=$("weekBars");bars.innerHTML="";
+  for(let d=0;d<7;d++){const c=S.plan?[0,1,2].filter(i=>S.done[d+"-"+i]).length:0;const col=document.createElement("div");col.className="bcol";col.innerHTML='<div class="b" style="height:'+(c*28+3)+'px"></div><span>Day '+(d+1)+'</span>';bars.appendChild(col)}
+  $("badges").innerHTML=badges().map(b=>'<span class="badge'+(b[1]?" on":"")+'">'+(b[1]?"✓ ":"")+b[0]+"</span>").join("");
+}
+function render(){
+  renderProgress();
+  if(!S.plan){$("homeScreen").classList.remove("hidden");$("planScreen").classList.add("hidden");return}
+  $("homeScreen").classList.add("hidden");$("planScreen").classList.remove("hidden");
+  const p=S.profile,startMs=S.startDate?new Date(S.startDate).getTime():Date.now();
+  const todayIdx=Math.max(0,Math.min(6,Math.floor((new Date(new Date().toDateString()).getTime()-startMs)/86400000)));
+  $("planTitle").textContent="Week "+S.week+" for "+p.name;
+  $("planMeta").textContent=p.stage+" · "+p.energy+" energy · "+p.home+" · "+p.wx+" weather";
+  $("planIntro").textContent="Three activities a day: one for the nose, one for the brain or body, one for the calm. Difficulty climbs across the week — Days 1–2 build confidence, Days 6–7 are the championship rounds. Tap the circle to check an activity off; every check is real XP.";
+  const wrap=$("days");wrap.innerHTML="";
+  S.plan.forEach((day,d)=>{
+    const div=document.createElement("div");div.className="day"+(d===todayIdx?" today":"");div.id="day"+d;
+    div.innerHTML="<h3>Day "+(d+1)+(d===todayIdx?' · <span style="color:var(--gold2)">today</span>':"")+"</h3>";
+    day.forEach((an,i)=>{
+      const a=ACTS.find(x=>x.n===an);const key=d+"-"+i;const done=!!S.done[key];
+      const row=document.createElement("div");row.className="act"+(done?" done":"");
+      row.innerHTML='<button class="check" data-key="'+key+'" aria-label="Mark done">'+(done?"✓":"")+'</button><div style="flex:1"><div class="aname">'+a.n+'</div><div><span class="tag">'+a.cat+'</span><span class="tag">Level '+a.lvl+'</span><span class="tag">'+a.min+' min</span><span class="tag">'+(a.out?"outdoors":"indoors")+'</span></div><ol class="steps">'+a.steps.map(s=>"<li>"+s+"</li>").join("")+'</ol><p class="safe">⚠ '+a.safe+'</p><button class="btn small ghost no-print" data-timer="'+a.min+'" data-label="'+a.n.replace(/"/g,"")+'">▶ Start '+a.min+'-min timer</button></div>';
+      div.appendChild(row);
+    });
+    wrap.appendChild(div);
+  });
+  wrap.querySelectorAll(".check").forEach(b=>b.addEventListener("click",()=>toggleDone(b.dataset.key)));
+  wrap.querySelectorAll("[data-timer]").forEach(b=>b.addEventListener("click",()=>startTimer(Number(b.dataset.timer),b.dataset.label)));
+  const doneCount=Object.keys(S.done).length;
+  if(doneCount>=21){$("winCard").classList.remove("hidden");$("winText").textContent="All 21 activities done — "+p.name+" has had a genuinely enriched week: nose worked, brain worked, calm practiced. That's the whole trifecta. Start the next week and the plan rebuilds a notch harder."}
+  else $("winCard").classList.add("hidden");
+}
+function toggleDone(key){
+  if(S.done[key]){delete S.done[key];S.totalDone=Math.max(0,S.totalDone-1)}
+  else{S.done[key]=new Date().toISOString().slice(0,10);S.totalDone++;
+    if(Object.keys(S.done).length===21&&S.countedWeek!==S.week){S.weeksDone++;S.countedWeek=S.week}}
+  save();render();
+}
+$("todayBtn").addEventListener("click",()=>{const t=document.querySelector(".day.today");if(t)t.scrollIntoView({behavior:"smooth"})});
+$("printBtn").addEventListener("click",()=>window.print());
+function nextWeek(){S.week++;S.plan=buildPlan(S.profile,S.week);S.done={};S.startDate=new Date().toDateString();save();render();window.scrollTo({top:0,behavior:"smooth"})}
+$("newWeekBtn").addEventListener("click",nextWeek);
+$("winNextBtn").addEventListener("click",nextWeek);
+$("editBtn").addEventListener("click",()=>{$("planScreen").classList.add("hidden");$("homeScreen").classList.remove("hidden");if(S.profile)$("dogName").value=S.profile.name;window.scrollTo({top:0})});
+let timerInt=null,timerLeft=0;
+function beep(){try{const ctx=new (window.AudioContext||window.webkitAudioContext)();[660,880].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.15,ctx.currentTime+i*.25);o.start(ctx.currentTime+i*.25);o.stop(ctx.currentTime+i*.25+.2)})}catch(e){}}
+function startTimer(min,label){
+  clearInterval(timerInt);timerLeft=min*60;$("timerCard").classList.remove("hidden");$("timerLabel").textContent=label;
+  const tick=()=>{$("timerText").textContent=Math.floor(timerLeft/60)+":"+String(timerLeft%60).padStart(2,"0");if(timerLeft<=0){clearInterval(timerInt);beep();$("timerLabel").textContent=label+" — time! End on a win: one last easy find, then celebrate."}timerLeft--};
+  tick();timerInt=setInterval(tick,1000);$("timerCard").scrollIntoView({behavior:"smooth",block:"center"});
+}
+$("timerToggle").addEventListener("click",e=>{if(timerInt){clearInterval(timerInt);timerInt=null;e.target.textContent="Resume"}else{timerInt=setInterval(()=>{if(timerLeft<=0){clearInterval(timerInt);timerInt=null;beep();return}$("timerText").textContent=Math.floor(timerLeft/60)+":"+String(timerLeft%60).padStart(2,"0");timerLeft--},1000);e.target.textContent="Pause"}});
+$("timerStop").addEventListener("click",()=>{clearInterval(timerInt);timerInt=null;$("timerCard").classList.add("hidden")});
+if(S.profile&&S.plan){$("dogName").value=S.profile.name}
+render();
+</script>
+</body>
+</html>
